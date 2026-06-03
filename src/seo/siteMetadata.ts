@@ -21,7 +21,13 @@ export type RouteMetadata = {
 
 export const routeMetadata = sharedRouteMetadata as Record<string, RouteMetadata>;
 
+export const normalizePathname = (pathname: string): string => {
+  const withoutTrailingSlashes = (pathname || "/").replace(/\/+$/, "");
+
+  return withoutTrailingSlashes || "/";
+};
+
 export const getRouteMetadata = (pathname: string): RouteMetadata =>
-  getSharedRouteMetadata(pathname) as RouteMetadata;
+  getSharedRouteMetadata(normalizePathname(pathname)) as RouteMetadata;
 
 export { absoluteUrl, defaultMetadata, siteName, siteUrl };
